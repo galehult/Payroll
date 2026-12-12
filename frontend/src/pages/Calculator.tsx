@@ -177,6 +177,8 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
     const [isPayslipOpen, setIsPayslipOpen] = useState(false);
     const [submittedAdditionalItems, setSubmittedAdditionalItems] = useState<SubmittedPayrollItem[]>([]);
 
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 
     function handleNext(){
         if (currentStep < 4) {
@@ -351,7 +353,7 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
             setCalculationError('');
 
             const response = await fetch(
-                'http://localhost:5000/api/payroll/calculate',
+                `${API_BASE_URL}/api/payroll/calculate`,
                 {
                     method: 'POST',
                     headers: {
