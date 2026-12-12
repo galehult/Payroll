@@ -1,0 +1,325 @@
+/* CONFIGURATION PAGE */
+
+.configuration {
+    width: 100%;
+    max-width: 100%;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.configuration-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.configuration-header h1 {
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.configuration-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CONFIGURATION SECTIONS */
+
+.configuration-section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.configuration-section .section-heading h2 {
+    color: var(--text-primary);
+    font-size: 21px;
+}
+
+.configuration-section .section-heading p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* CONTRIBUTION PERIOD CARDS */
+
+.contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.configuration-card {
+    min-width: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.configuration-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.configuration-card-header h3 {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.configuration-card-header span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* FORM FIELDS */
+
+.configuration-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.configuration-field label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.configuration-field input,
+.configuration-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.configuration-field input:focus,
+.configuration-field select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.configuration-field input:hover,
+.configuration-field select:hover {
+    border-color: #BFDBFE;
+}
+
+/* PAYROLL RATE CARDS */
+
+.rate-card {
+    gap: 24px;
+}
+
+.rate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* CONFIGURATION ACTIONS */
+
+.configuration-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    padding-top: 8px;
+}
+
+.configuration-actions button {
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.configuration-reset {
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-secondary);
+}
+
+.configuration-reset:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.configuration-save {
+    border: 1px solid var(--primary-color);
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.configuration-save:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.configuration-field input:disabled,
+.configuration-field select:disabled {
+    background-color: #F3F4F6;
+    color: var(--text-muted);
+    border-color: #E5E7EB;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.configuration-field input:disabled:hover,
+.configuration-field select:disabled:hover {
+    border-color: #E5E7EB;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 1280px) {
+    .configuration {
+        padding: 32px;
+    }
+
+    .contribution-grid {
+        gap: 16px;
+    }
+
+    .configuration-card {
+        padding: 20px;
+    }
+
+    .rate-grid {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .configuration {
+        padding: 28px;
+        gap: 28px;
+    }
+
+    .contribution-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rate-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .configuration {
+        padding: 24px;
+        gap: 26px;
+    }
+
+    .configuration-header h1 {
+        font-size: 25px;
+    }
+
+    .configuration-section {
+        gap: 18px;
+    }
+
+    .contribution-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .configuration-card {
+        padding: 20px;
+    }
+
+    .rate-grid {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 440px) {
+    .configuration {
+        padding: 20px 16px;
+        gap: 24px;
+    }
+
+    .configuration-header h1 {
+        font-size: 22px;
+    }
+
+    .configuration-header p,
+    .configuration-section .section-heading p {
+        font-size: 13px;
+    }
+
+    .configuration-section .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .configuration-card {
+        padding: 18px;
+    }
+
+    .rate-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .configuration-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .configuration-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .configuration {
+        padding: 18px 13px;
+    }
+
+    .configuration-header h1 {
+        font-size: 20px;
+    }
+
+    .configuration-section .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .configuration-card {
+        padding: 16px;
+    }
+
+    .configuration-card-header h3 {
+        font-size: 15px;
+    }
+}

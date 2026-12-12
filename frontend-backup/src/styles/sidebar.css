@@ -1,0 +1,255 @@
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    min-height: 100vh;
+
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px 20px;
+}
+
+/* Brand */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 10px;
+    margin-bottom: 55px;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary-blue);
+    color: white;
+
+    border-radius: 11px;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-details h2 {
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--primary-blue);
+}
+
+.brand-details span {
+    display: block;
+    margin-top: 3px;
+
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+/* Navigation */
+.sidebar-menu {
+    flex: 1;
+}
+
+.menu-label {
+    display: block;
+    padding: 0 12px;
+    margin-bottom: 15px;
+
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 13px;
+
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #EFF6FF;
+    color: var(--primary-blue);
+}
+
+.sidebar-link.active {
+    background-color: #EFF6FF;
+    color: var(--primary-blue);
+    font-weight: 700;
+
+    border-left: 3px solid var(--primary-blue);
+    padding-left: 10px;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 19px;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 17px 12px 5px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sidebar-footer strong {
+    display: block;
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.sidebar-footer span {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   SIDEBAR RESPONSIVENESS
+========================================= */
+@media (max-width: 1280px) {
+    .sidebar {
+        width: 240px;
+    }
+
+    .main-container {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 210px;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .main-container {
+        margin-left: 210px;
+    }
+
+    .sidebar-brand {
+        gap: 10px;
+    }
+
+    .sidebar-nav {
+        gap: 6px;
+    }
+
+    .sidebar-nav a {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 72px;
+        padding: 20px 10px;
+        align-items: center;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .sidebar-brand-text,
+    .sidebar-nav-label,
+    .sidebar-footer,
+    .sidebar-nav a span {
+        display: none;
+    }
+
+    .sidebar-nav {
+        width: 100%;
+        align-items: center;
+    }
+
+    .sidebar-nav a {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .sidebar-nav a .nav-icon {
+        margin: 0;
+    }
+
+    .main-container {
+        width: calc(100% - 72px);
+        margin-left: 72px;
+    }
+}
+
+@media (max-width: 440px) {
+    .sidebar {
+        width: 60px;
+        padding: 16px 6px;
+    }
+
+    .sidebar-nav a {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+
+    .main-container {
+        width: calc(100% - 60px);
+        margin-left: 60px;
+    }
+}
+
+@media (max-width: 400px) {
+    .sidebar {
+        width: 52px;
+        padding: 14px 4px;
+    }
+
+    .sidebar-nav a {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .main-container {
+        width: calc(100% - 52px);
+        margin-left: 52px;
+    }
+}

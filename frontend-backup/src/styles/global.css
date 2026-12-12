@@ -1,0 +1,161 @@
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+:root {
+    --primary-blue: #2563EB;
+    --primary-blue-dark: #1D4ED8;
+    --accent-green: #16A34A;
+
+    --background-color: #F4F7FB;
+    --surface-color: #FFFFFF;
+
+    --text-primary: #374151;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+
+    --border-color: #E5E7EB;
+
+    --sidebar-width: 260px;
+
+    --card-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Main Application Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+    min-height: 85px;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px 36px;
+}
+
+.topbar-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.topbar-heading h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.topbar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.status-indicator,
+.footer-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+@media (max-width: 1280px) {
+    .app-container {
+        min-width: 0;
+    }
+
+    .main-container {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .main-container {
+        width: calc(100% - 210px);
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .main-container {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .main-content,
+    .dashboard-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 440px) {
+    body {
+        min-width: 320px;
+    }
+
+    .main-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        min-width: 320px;
+    }
+}

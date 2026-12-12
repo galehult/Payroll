@@ -1,0 +1,927 @@
+
+/* =========================================
+   CALCULATOR PAGE
+========================================= */
+
+.calculator {
+    width: 100%;
+    min-height: 100vh;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    box-sizing: border-box;
+}
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calculator-header h1 {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.calculator-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   STEPPER
+========================================= */
+
+.calculator-stepper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.stepper-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stepper-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.stepper-item.active {
+    color: var(--primary-color);
+}
+
+.stepper-item.active .stepper-number {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.stepper-item.completed {
+    color: var(--secondary-color);
+}
+
+.stepper-item.completed .stepper-number {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #FFFFFF;
+}
+
+.stepper-line {
+    height: 2px;
+    flex: 1;
+    min-width: 20px;
+    margin: 0 14px;
+    background: var(--border-color);
+}
+
+
+/* =========================================
+   STEP CONTENT
+========================================= */
+
+.calculator-step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.calculator-step[hidden]{
+        display: none !important;
+}
+
+.step-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.step-label {
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.step-heading h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.step-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.calculator-card {
+    width: 100%;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.calculator-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calculator-card-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.field-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   INPUT GRIDS
+========================================= */
+
+.calculator-field-grid {
+    width: 100%;
+    display: grid;
+    gap: 22px 20px;
+}
+
+.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.four-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.calculator-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.calculator-field label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.calculator-field input,
+.calculator-field select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calculator-field input:focus,
+.calculator-field select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.calculator-field input::placeholder {
+    color: var(--text-muted);
+}
+
+.calculator-field input:disabled,
+.calculator-field select:disabled {
+    background: #F3F4F6;
+    color: var(--text-muted);
+    border-color: var(--border-color);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+/* =========================================
+   INFORMATION MESSAGE
+========================================= */
+
+.calculator-info {
+    width: 100%;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    background: #EFF6FF;
+    box-sizing: border-box;
+}
+
+.info-icon {
+    color: var(--primary-color);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.calculator-info p {
+    margin: 0;
+    color: #1E40AF;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ADDITIONAL PAYROLL ITEMS
+========================================= */
+
+.additional-item {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: #FAFBFD;
+}
+
+.additional-item h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   NAVIGATION BUTTONS
+========================================= */
+
+.calculator-navigation {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 4px;
+    padding-bottom: 20px;
+}
+
+.navigation-left,
+.navigation-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calculator-navigation button {
+    min-width: 110px;
+    height: 43px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.calculator-navigation button:active {
+    transform: scale(0.98);
+}
+
+.calculator-navigation .btn-back {
+    border: 1px solid #9CA3AF;
+}
+
+.btn-back {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #F3F4F6;
+    border-color: #D1D5DB;
+}
+
+.btn-reset {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 10px 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.btn-reset:hover {
+    color: var(--text-primary);
+}
+
+.btn-next {
+    background: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.btn-next:hover {
+    background: var(--primary-dark);
+}
+
+.btn-calculate {
+    background: var(--secondary-color);
+    color: #FFFFFF;
+}
+
+.btn-calculate:hover {
+    background: #15803D;
+}
+
+/* PAYSLIP MODAL */
+
+.payslip-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.payslip-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow: hidden;
+    background: var(--surface-color);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* HEADER */
+
+.payslip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.payslip-label {
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.payslip-header h2 {
+    margin: 8px 0 4px;
+    color: var(--text-primary);
+    font-size: 24px;
+}
+
+.payslip-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.payslip-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.payslip-close:hover {
+    background: var(--background-color);
+}
+
+.payslip-branding {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.payslip-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.payslip-branding h2 {
+    font-size: 1.05rem;
+    margin: 0;
+    white-space: nowrap;;
+}
+
+.payslip-details {
+    flex: 1;
+    text-align: center;
+    padding-right: 12px;
+}
+
+.payslip-details .payslip-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.payslip-details h2 {
+    font-size: 1.05rem;
+    margin: 3px 0;
+}
+
+.payslip-details p {
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.payslip-close {
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+/* BODY */
+
+.payslip-body {
+    flex: 1;
+    min-height: 0;
+    padding: 24px 32px;
+    overflow-y: auto;
+}
+
+/* SECTIONS */
+
+.payslip-section {
+    margin-bottom: 28px;
+}
+
+.payslip-section-heading {
+    margin-bottom: 12px;
+}
+
+.payslip-section-heading h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+/* PAYROLL TABLE */
+
+.payslip-table {
+    width: 100%;
+}
+
+.payslip-table-header,
+.payslip-row {
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+}
+
+.payslip-table-header {
+    background: var(--background-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.payslip-table-header span:last-child,
+.payslip-row span:last-child {
+    text-align: right;
+}
+
+.payslip-row {
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+/* SUMMARY */
+
+.payslip-summary {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--background-color);
+}
+
+.payslip-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.payslip-summary-row span:last-child {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.payslip-net-pay {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+}
+
+.payslip-net-pay span {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.payslip-net-pay strong {
+    color: var(--secondary-color);
+    font-size: 24px;
+}
+
+/* FOOTER */
+
+.payslip-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 18px 32px;
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-color);
+}
+
+.payslip-close-button {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.payslip-close-button:hover {
+    background: var(--primary-dark);
+}
+
+.payslip-category {
+    margin-bottom: 18px;
+}
+
+.payslip-category h4 {
+    margin: 0;
+    padding: 10px 16px;
+    background: #F8FAFC;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   RESPONSIVE - 1280px
+========================================= */
+
+@media (max-width: 1280px) {
+    .calculator {
+        padding: 32px 30px;
+    }
+
+    .calculator-card {
+        padding: 23px;
+    }
+
+    .four-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 1100px
+========================================= */
+
+@media (max-width: 1100px) {
+    .calculator {
+        padding: 28px 24px;
+        gap: 24px;
+    }
+
+    .calculator-stepper {
+        padding: 18px 20px;
+    }
+
+    .stepper-item {
+        font-size: 12px;
+    }
+
+    .stepper-line {
+        margin: 0 9px;
+    }
+
+    .three-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 768px
+========================================= */
+
+@media (max-width: 768px) {
+    .calculator {
+        padding: 25px 20px;
+        gap: 22px;
+    }
+
+    .calculator-header h1 {
+        font-size: 24px;
+    }
+
+    .calculator-stepper {
+        padding: 16px 12px;
+    }
+
+    .stepper-item {
+        flex-direction: column;
+        gap: 7px;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .stepper-number {
+        width: 31px;
+        height: 31px;
+    }
+
+    .stepper-line {
+        margin: 0 5px;
+    }
+
+    .calculator-card {
+        padding: 21px;
+    }
+
+    .calculator-navigation button {
+        min-width: 95px;
+        padding: 0 13px;
+    }
+
+    .payslip-overlay {
+        padding: 12px;
+    }
+
+    .payslip-modal {
+        max-height: 94vh;
+    }
+
+    .payslip-header,
+    .payslip-body {
+        padding: 20px;
+    }
+
+    .payslip-footer {
+        padding: 16px 20px;
+    }
+
+    .payslip-table-header,
+    .payslip-row {
+        grid-template-columns: 1fr 110px;
+        padding: 11px 10px;
+    }
+
+    .payslip-net-pay strong {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 440px
+========================================= */
+
+@media (max-width: 440px) {
+    .calculator {
+        padding: 20px 14px;
+        gap: 20px;
+    }
+
+    .calculator-header h1 {
+        font-size: 21px;
+    }
+
+    .calculator-header p,
+    .step-heading p {
+        font-size: 12px;
+    }
+
+    .calculator-stepper {
+        padding: 14px 8px;
+    }
+
+    .stepper-item {
+        font-size: 9px;
+    }
+
+    .stepper-number {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .stepper-line {
+        min-width: 8px;
+        margin: 0 3px;
+    }
+
+    .step-heading h2 {
+        font-size: 19px;
+    }
+
+    .calculator-card {
+        padding: 17px;
+        gap: 19px;
+    }
+
+    .two-columns,
+    .three-columns,
+    .four-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .calculator-field-grid {
+        gap: 17px;
+    }
+
+    .additional-item {
+        padding: 15px;
+    }
+
+    .calculator-navigation {
+        gap: 8px;
+    }
+
+    .navigation-left,
+    .navigation-right {
+        gap: 7px;
+    }
+
+    .calculator-navigation button {
+        min-width: 0;
+        height: 41px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .payslip-header h2 {
+        font-size: 20px;
+    }
+
+    .payslip-table-header,
+    .payslip-row {
+        font-size: 12px;
+    }
+
+    .payslip-net-pay span {
+        font-size: 14px;
+    }
+
+    .payslip-net-pay strong {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - 400px
+========================================= */
+
+@media (max-width: 400px) {
+    .calculator {
+        padding: 18px 11px;
+    }
+
+    .calculator-stepper {
+        padding: 12px 5px;
+    }
+
+    .stepper-item {
+        font-size: 8px;
+    }
+
+    .stepper-number {
+        width: 26px;
+        height: 26px;
+    }
+
+    .calculator-card {
+        padding: 14px;
+    }
+
+    .calculator-navigation button {
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .payslip-table-header,
+    .payslip-row {
+        grid-template-columns: minmax(0, 1fr) 95px;
+        gap: 8px;
+        padding: 10px 8px;
+    }
+
+    .payslip-net-pay strong {
+        font-size: 17px;
+    }
+
+    .payslip-summary {
+        padding: 14px;
+    }
+}
