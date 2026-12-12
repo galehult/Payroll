@@ -36,7 +36,8 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins("http://localhost:5173", 
+        "https://payroll-gqs32bodo-gale-s-personal-projects.vercel.app", "https://frankypay-payroll.vercel.app")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
