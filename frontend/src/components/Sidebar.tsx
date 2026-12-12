@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import '../styles/sidebar.css';
+import FPLogo from '/src/assets/FP-Logo.png';
 
 export type PageKey = 'dashboard' | 'configuration' | 'calculator'
 
@@ -17,7 +18,7 @@ function Sidebar({ isMobileOpen, currentActive, onNavigate }: SidebarProps) {
         <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''} ${isMobileOpen ? 'mobile-open' : ''}`}>
             <div className="sidebar-brand">
                 <div className="sidebar-logo">
-                    <img src="../src/assets/FP-Logo.png" alt="FP Logo"></img>
+                    <img src={FPLogo} alt="FP Logo"></img>
                 </div>
                 <div className="sidebar-brand-text">
                     <h2>FrankyPay</h2>
