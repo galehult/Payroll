@@ -48,6 +48,8 @@ function Configuration({ sssSelectedPeriod, setSssSelectedPeriod, phicSelectedPe
     const [rdLhShNdRate, setRdLhShNdRate] = useState<number | "">(3.3000);
     const [rdLhShNdOtRate, setRdLhShNdOtRate] = useState<number | "">(4.290);
 
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
     function handleReset() {
         setSssSelectedPeriod("Period 1 and 2");
         setPhicSelectedPeriod("Period 1 and 2");
@@ -128,6 +130,8 @@ function Configuration({ sssSelectedPeriod, setSssSelectedPeriod, phicSelectedPe
             
         };
         console.log(configuration);
+
+        setIsModalOpen(true);
     }
 
     return (
@@ -140,340 +144,355 @@ function Configuration({ sssSelectedPeriod, setSssSelectedPeriod, phicSelectedPe
 
             <section className="configuration-section">
 
-            <div className="section-heading">
-                <h2>Government Contribution Periods</h2>
-                <p>Configure the applicable contribution periods for each government agency.</p>
-            </div>
+                <div className="section-heading">
+                    <h2>Government Contribution Periods</h2>
+                    <p>Configure the applicable contribution periods for each government agency.</p>
+                </div>
 
-            <div className="contribution-grid">
-                <article className="configuration-card">
+                <div className="contribution-grid">
+                    <article className="configuration-card">
+                        <div className="configuration-card-header">
+                            <h3>SSS</h3>
+                            <span>Social Security System</span>
+                        </div>
+
+                        <div className="configuration-field">
+                            <label htmlFor="sss-period">Contribution Period</label>
+
+                            <select id="sss-period" name="sssSelectedPeriod" value={sssSelectedPeriod} onChange={sssHandleChange}>
+                                <option value="Period 1 and 2">Period 1 and 2</option>
+                                <option value="Period 2">Period 2</option>
+                            </select>
+                        </div>
+                    </article>
+
+                    <article className="configuration-card">
+                        <div className="configuration-card-header">
+                            <h3>PHIC</h3>
+                            <span>PhilHealth</span>
+                        </div>
+
+                        <div className="configuration-field">
+                            <label htmlFor="phic-period">Contribution Period</label>
+
+                            <select id="phic-period" name="phicSelectedPeriod" value={phicSelectedPeriod} onChange={phicHandleChange}>
+                                <option value="Period 1 and 2">Period 1 and 2</option>
+                                <option value="Period 1">Period 1</option>
+                                <option value="Period 2">Period 2</option>
+                            </select>
+                        </div>
+                    </article>
+
+                    <article className="configuration-card">
+                        <div className="configuration-card-header">
+                            <h3>HDMF</h3>
+                            <span>Pag-IBIG Fund</span>
+                        </div>
+
+                        <div className="configuration-field">
+                            <label htmlFor="hdmf-period">Contribution Period</label>
+
+                            <select id="hdmf-period" name="hdmfSelectedPeriod" value={hdmfSelectedPeriod} onChange={hdmfHandleChange}>
+                                <option value="Period 1 and 2">Period 1 and 2</option>
+                                <option value="Period 1">Period 1</option>
+                                <option value="Period 2">Period 2</option>
+                            </select>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section className="configuration-section">
+
+                <div className="section-heading">
+                    <h2>Payroll Rates</h2>
+                    <p>Manage the rates used in payroll calculations.</p>
+                </div>
+
+                <article className="configuration-card rate-card">
+                    
                     <div className="configuration-card-header">
-                        <h3>SSS</h3>
-                        <span>Social Security System</span>
+                        <h3>Regular Day</h3>
+                        <span>Regular working day rates</span>
                     </div>
 
-                    <div className="configuration-field">
-                        <label htmlFor="sss-period">Contribution Period</label>
+                    <div className="rate-grid">
 
-                        <select id="sss-period" name="sssSelectedPeriod" value={sssSelectedPeriod} onChange={sssHandleChange}>
-                            <option value="Period 1 and 2">Period 1 and 2</option>
-                            <option value="Period 2">Period 2</option>
-                        </select>
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={1} disabled />
+                        </div>
+
+                        <div className='configuration-field'>
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={otRate} onChange={(e) => setOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className='configuration-field'>
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={ndRate} onChange={(e) => setNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className='configuration-field'>
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={ndOtRate} onChange={(e) => setNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
                     </div>
                 </article>
 
-                <article className="configuration-card">
+                <article className="configuration-card rate-card">
+
                     <div className="configuration-card-header">
-                        <h3>PHIC</h3>
-                        <span>PhilHealth</span>
+                        <h3>Rest Day</h3>
+                        <span>Rest Day working rates</span>
                     </div>
 
-                    <div className="configuration-field">
-                        <label htmlFor="phic-period">Contribution Period</label>
+                    <div className="rate-grid">
 
-                        <select id="phic-period" name="phicSelectedPeriod" value={phicSelectedPeriod} onChange={phicHandleChange}>
-                            <option value="Period 1 and 2">Period 1 and 2</option>
-                            <option value="Period 1">Period 1</option>
-                            <option value="Period 2">Period 2</option>
-                        </select>
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={rdRegRate} onChange={(e) => setRdRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={rdOtRate} onChange={(e) => setRdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={rdNdRate} onChange={(e) => setRdNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={rdNdOtRate} onChange={(e) => setRdNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
                     </div>
                 </article>
 
-                <article className="configuration-card">
+                <article className="configuration-card rate-card">
+
                     <div className="configuration-card-header">
-                        <h3>HDMF</h3>
-                        <span>Pag-IBIG Fund</span>
+                        <h3>Special Holiday</h3>
+                        <span>Special non-working holiday rates</span>
                     </div>
 
-                    <div className="configuration-field">
-                        <label htmlFor="hdmf-period">Contribution Period</label>
+                    <div className="rate-grid">
 
-                        <select id="hdmf-period" name="hdmfSelectedPeriod" value={hdmfSelectedPeriod} onChange={hdmfHandleChange}>
-                            <option value="Period 1 and 2">Period 1 and 2</option>
-                            <option value="Period 1">Period 1</option>
-                            <option value="Period 2">Period 2</option>
-                        </select>
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={shRegRate} onChange={(e) => setShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={shOtRate} onChange={(e) => setShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={shNdRate} onChange={(e) => setShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={shNdOtRate} onChange={(e) => setShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
                     </div>
                 </article>
 
+                <article className="configuration-card rate-card">
+
+                    <div className="configuration-card-header">
+                        <h3>Legal Holiday</h3>
+                        <span>Regular holiday rates</span>
+                    </div>
+
+                    <div className="rate-grid">
+
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={lhRegRate} onChange={(e) => setLhRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={lhOtRate} onChange={(e) => setLhOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={lhNdRate} onChange={(e) => setLhNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={lhNdOtRate} onChange={(e) => setLhNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                    </div>
+                </article>
+
+                <article className="configuration-card rate-card">
+                    <div className="configuration-card-header">
+                        <h3>Rest Day + Special Holiday</h3>
+                        <span>Combined holiday rates</span>
+                    </div>
+
+                    <div className="rate-grid">
+
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={rdShRegRate} onChange={(e) => setRdShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={rdShOtRate} onChange={(e) => setRdShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={rdShNdRate} onChange={(e) => setRdShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={rdShNdOtRate} onChange={(e) => setRdShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                    </div>
+                </article>
+
+                <article className="configuration-card rate-card">
+                    <div className="configuration-card-header">
+                        <h3>Rest Day + Legal Holiday</h3>
+                        <span>Combined holiday rates</span>
+                    </div>
+
+                    <div className="rate-grid">
+
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhRegRate} onChange={(e) => setRdLhRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                            {/* Bind rdLhRegRate / setRdLhRegRate */}
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhOtRate} onChange={(e) => setRdLhOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhNdRate} onChange={(e) => setRdLhNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhNdOtRate} onChange={(e) => setRdLhNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                    </div>
+                </article>
+
+                <article className="configuration-card rate-card">
+                    <div className="configuration-card-header">
+                        <h3>Legal Holiday + Special Holiday</h3>
+                        <span>Combined holiday rates</span>
+                    </div>
+
+                    <div className="rate-grid">
+
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={lhShRegRate} onChange={(e) => setLhShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={lhShOtRate} onChange={(e) => setLhShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={lhShNdRate} onChange={(e) => setLhShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={lhShNdOtRate} onChange={(e) => setLhShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                    </div>
+                </article>
+
+                <article className="configuration-card rate-card">
+                    <div className="configuration-card-header">
+                        <h3>Rest Day + Legal + Special Holiday</h3>
+                        <span>Combined holiday rates</span>
+                    </div>
+
+                    <div className="rate-grid">
+
+                        <div className="configuration-field">
+                            <label>Regular Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhShRegRate} onChange={(e) => setRdLhShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Overtime Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhShOtRate} onChange={(e) => setRdLhShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhShNdRate} onChange={(e) => setRdLhShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                        <div className="configuration-field">
+                            <label>Night Differential OT Rate</label>
+                            <input type="number" min="0" step="any" value={rdLhShNdOtRate} onChange={(e) => setRdLhShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        </div>
+
+                    </div>
+                </article>
+
+            </section>
+
+            <div className="configuration-actions">
+
+                <button type="button" className="configuration-reset" onClick={handleReset}>
+                    Reset to Defaults
+                </button>
+
+                <button type="button" className="configuration-save" onClick={handleSave}>
+                    Save Configuration
+
+                </button>
+
             </div>
-        </section>
 
-        <section className="configuration-section">
+            {isModalOpen && (
+                <div className='modal-overlay'>
+                    <div className='saving-modal'>
+                        <div className='saving-content'>
+                            <h2>Saving Successful</h2>
+                            <p>Sucessfully saved configurations.</p>
+                        </div>
 
-            <div className="section-heading">
-                <h2>Payroll Rates</h2>
-                <p>Manage the rates used in payroll calculations.</p>
-            </div>
-
-            <article className="configuration-card rate-card">
-                
-                <div className="configuration-card-header">
-                    <h3>Regular Day</h3>
-                    <span>Regular working day rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={1} disabled />
-                    </div>
-
-                    <div className='configuration-field'>
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={otRate} onChange={(e) => setOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className='configuration-field'>
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={ndRate} onChange={(e) => setNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className='configuration-field'>
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={ndOtRate} onChange={(e) => setNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
+                        <div className='saving-footer'>
+                            <button type='button' className='btn-close' onClick={() => setIsModalOpen(false)} aria-label='Close'>Close</button>
+                        </div>
                     </div>
                 </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-
-                <div className="configuration-card-header">
-                    <h3>Rest Day</h3>
-                    <span>Rest Day working rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={rdRegRate} onChange={(e) => setRdRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={rdOtRate} onChange={(e) => setRdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={rdNdRate} onChange={(e) => setRdNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={rdNdOtRate} onChange={(e) => setRdNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-
-                <div className="configuration-card-header">
-                    <h3>Special Holiday</h3>
-                    <span>Special non-working holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={shRegRate} onChange={(e) => setShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={shOtRate} onChange={(e) => setShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={shNdRate} onChange={(e) => setShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={shNdOtRate} onChange={(e) => setShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-
-                <div className="configuration-card-header">
-                    <h3>Legal Holiday</h3>
-                    <span>Regular holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={lhRegRate} onChange={(e) => setLhRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={lhOtRate} onChange={(e) => setLhOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={lhNdRate} onChange={(e) => setLhNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={lhNdOtRate} onChange={(e) => setLhNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-                <div className="configuration-card-header">
-                    <h3>Rest Day + Special Holiday</h3>
-                    <span>Combined holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={rdShRegRate} onChange={(e) => setRdShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={rdShOtRate} onChange={(e) => setRdShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={rdShNdRate} onChange={(e) => setRdShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={rdShNdOtRate} onChange={(e) => setRdShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-                <div className="configuration-card-header">
-                    <h3>Rest Day + Legal Holiday</h3>
-                    <span>Combined holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhRegRate} onChange={(e) => setRdLhRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                        {/* Bind rdLhRegRate / setRdLhRegRate */}
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhOtRate} onChange={(e) => setRdLhOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhNdRate} onChange={(e) => setRdLhNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhNdOtRate} onChange={(e) => setRdLhNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-                <div className="configuration-card-header">
-                    <h3>Legal Holiday + Special Holiday</h3>
-                    <span>Combined holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={lhShRegRate} onChange={(e) => setLhShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={lhShOtRate} onChange={(e) => setLhShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={lhShNdRate} onChange={(e) => setLhShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={lhShNdOtRate} onChange={(e) => setLhShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-            <article className="configuration-card rate-card">
-                <div className="configuration-card-header">
-                    <h3>Rest Day + Legal + Special Holiday</h3>
-                    <span>Combined holiday rates</span>
-                </div>
-
-                <div className="rate-grid">
-
-                    <div className="configuration-field">
-                        <label>Regular Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhShRegRate} onChange={(e) => setRdLhShRegRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Overtime Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhShOtRate} onChange={(e) => setRdLhShOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhShNdRate} onChange={(e) => setRdLhShNdRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                    <div className="configuration-field">
-                        <label>Night Differential OT Rate</label>
-                        <input type="number" min="0" step="any" value={rdLhShNdOtRate} onChange={(e) => setRdLhShNdOtRate(e.target.value == "" ? "" : Number(e.target.value))} />
-                    </div>
-
-                </div>
-            </article>
-
-        </section>
-
-        <div className="configuration-actions">
-
-            <button type="button" className="configuration-reset" onClick={handleReset}>
-                Reset to Defaults
-            </button>
-
-            <button type="button" className="configuration-save" onClick={handleSave}>
-                Save Configuration
-
-            </button>
+            )}
 
         </div>
-
-    </div>
     );
 }
 

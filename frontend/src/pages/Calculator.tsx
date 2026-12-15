@@ -1013,8 +1013,8 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
                             <div className="error-content">
                                 <h2>Unable to Calculate Payroll</h2>
                                 <p>
-                                    Something wen wrong while processing your payroll.
-                                    Please check youir connection and try again.</p>
+                                    Something went wrong while processing your payroll.
+                                    Please check your connection and try again.</p>
                             </div>
 
                             <div className="error-actions">

@@ -18,7 +18,7 @@ public class PHICCalculator : IPHICCalculator
             {
                 return 500m;
             }
-            if ((monthlyRate / 2) >= 10000.0100m && (monthlyRate / 2) <= 99999.9999m)
+            if ((monthlyRate / 2) >= 10000.0000m && (monthlyRate / 2) <= 99999.9999m)
             {
                 return (monthlyRate * .05m) / 2;
             }
@@ -38,7 +38,7 @@ public class PHICCalculator : IPHICCalculator
             {
                 return 500.0000m;
             } 
-            if ((monthlyRate / 2) >= 10000.0100m && (monthlyRate / 2) <= 99999.9999m)
+            if ((monthlyRate / 2) >= 10000.0000m && (monthlyRate / 2) <= 99999.9999m)
             {
                 return (monthlyRate * .05m) / 2;
             }
@@ -54,7 +54,7 @@ public class PHICCalculator : IPHICCalculator
             {
                 return 250.0000m;
             }
-            if ((monthlyRate / 2) >= 10000.0100m && (monthlyRate / 2) <= 99999.9999m)
+            if ((monthlyRate / 2) >= 10000.0000m && (monthlyRate / 2) <= 99999.9999m)
             {
                 return ((monthlyRate * .05m) / 2 ) / 2;
             }
@@ -64,6 +64,6 @@ public class PHICCalculator : IPHICCalculator
             }
         }
 
-        throw new ArgumentException("Contribution Period is outside of accepted range.");
+        throw new ArgumentException("Contribution Period for PHIC is outside of accepted range.");
     }
 }

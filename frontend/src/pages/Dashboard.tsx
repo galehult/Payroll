@@ -2,8 +2,7 @@ import { useState } from 'react';
 import '../styles/dashboard.css';
 
 function Dashboard() {
-    const [selectedRelease, setSelectedRelease] = useState('dec-15-2026');
-    // const [currentActive, setCurrentActive] = useState('dec-15-2026');
+    const [selectedRelease, setSelectedRelease] = useState('dec-15-2026-2');
 
     return (
         <div className="dashboard">
@@ -126,9 +125,12 @@ function Dashboard() {
 
                         <div className="release-date-list">
                             
+                            <button type='button' className={`release-date ${selectedRelease === 'dec-15-2026-2' ? 'active' : ''}`} onClick={() => {setSelectedRelease('dec-15-2026-2')}}>
+                                <span>Dec 15, 2026 - 2</span>
+                                <span className='release-latest'>LATEST</span>
+                            </button>
                             <button type="button" className={`release-date ${selectedRelease === 'dec-15-2026' ? 'active' : ''}`} onClick={() => {setSelectedRelease('dec-15-2026')}}>
                                 <span>Dec 15, 2026</span>
-                                <span className='release-latest'>LATEST</span>
                             </button>
                             <button type="button" className={`release-date ${selectedRelease === 'dec-12-2026' ? 'active' : ''}`}  onClick={() => {setSelectedRelease('dec-12-2026')}}>
                                 <span>Dec 12, 2026</span>
@@ -137,6 +139,36 @@ function Dashboard() {
                     </div>
 
                     <div className="changelog-content">
+
+                        {selectedRelease === 'dec-15-2026-2' && (
+                            <div className='release-details'>
+                                
+                                <div className='release-heading'>
+                                    <div>
+                                        <span className='release-type'>FRANKYPAY HOTFIX</span>
+                                        <h3>December 15, 2026</h3>
+                                    </div>
+                                    <span className='release-version'>v1.0.2</span>
+                                </div>
+                                <div className='release-category'>
+                                    <h4>Description</h4>
+                                    <p>Fixes a boundary issue in PHIC. Additionally, added a saving modal on Configuration. Lastly, fixed a minor typographical issue.</p>
+                                </div>
+                                <div className='release-category'>
+                                    <h4>New Features</h4>
+                                    <ul>
+                                        <li>Added a saving modal on Configuration.</li>
+                                    </ul>
+
+                                    <h4>Issues Fix</h4>
+                                    <ul>
+                                        <li>Fixed a boundary issue in PHIC, causing an error in Payroll Calculation.</li>
+                                        <li>Fixed a typographical error</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        )}
+
                         {selectedRelease === 'dec-15-2026' && (
                             <div className='release-details'>
 

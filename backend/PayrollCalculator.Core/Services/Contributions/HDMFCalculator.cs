@@ -30,6 +30,6 @@ public class HDMFCalculator : IHDMFCalculator
             return 100m;
         }
 
-        throw new ArgumentException("Contribution Period is outside of accepted range.");
+        throw new ArgumentException("Contribution Period for HDMF is outside of accepted range.");
     }
 }

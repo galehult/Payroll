@@ -15,7 +15,7 @@ public class PayrollController : ControllerBase
     }
 
     [HttpPost("calculate")]
-    public async Task<ActionResult<PayrollResponse>> CalculatePayroll([FromBody] PayrollRequest request)
+    public ActionResult<PayrollResponse> CalculatePayroll([FromBody] PayrollRequest request)
     {
         var response = _payrollService.CalculatePayroll(request);
 
