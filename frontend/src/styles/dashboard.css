@@ -60,6 +60,123 @@
     line-height: 1.7;
 }
 
+/* ABOUT FRANKYPAY */
+.dashboard-about {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.about-intro {
+    width: 100%;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+}
+
+.about-intro-content {
+    max-width: 850px;
+}
+
+.about-intro-content h3 {
+    margin: 0 0 12px;
+    color: #1e293b;
+    font-size: 1.4rem;
+}
+
+.about-intro-content p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.about-intro-content p:last-child {
+    margin-bottom: 0;
+}
+
+.about-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-modules > h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.15rem;
+}
+
+.about-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-module-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 190px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+}
+
+.about-module-card.active {
+    border-top: transparent;
+}
+
+.about-module-card.planned {
+    border-top: transparent;
+}
+
+.module-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.module-number {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.module-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.active .module-status {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.planned .module-status {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+.about-module-card h4 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.05rem;
+}
+
+.about-module-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
 /* GETTING STARTED */
 
 .dashboard-guide {
@@ -299,6 +416,10 @@
 /* RESPONSIVENESS */
 
 @media (max-width: 1100px) {
+    .about-module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .changelog-container {
         grid-template-columns: 190px minmax(0, 1fr);
     }
@@ -309,6 +430,18 @@
 }
 
 @media (max-width: 768px) {
+    .about-intro {
+        padding: 24px;
+    }
+
+    .about-module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-module-card {
+        min-height: auto;
+    }    
+    
     .changelog-container {
         grid-template-columns: 1fr;
     }
@@ -330,6 +463,18 @@
 }
 
 @media (max-width: 440px) {
+    .about-intro {
+        padding: 20px;
+    }
+
+    .about-intro-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .about-module-card {
+        padding: 20px;
+    }
+    
     .changelog-content {
         padding: 18px;
     }

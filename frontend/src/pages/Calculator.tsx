@@ -173,6 +173,9 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
     const [payrollResult, setPayrollResult] = useState<PayrollResponse | null>(null);
     const [isCalculating, setIsCalculating] = useState(false);
     const [calculationError, setCalculationError] = useState('');
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isError, setIsError] = useState(false);
     
     const [isPayslipOpen, setIsPayslipOpen] = useState(false);
     const [submittedAdditionalItems, setSubmittedAdditionalItems] = useState<SubmittedPayrollItem[]>([]);
@@ -348,9 +351,14 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
         };
         console.log(payrollInfo);
 
+
+
         try {
             setIsCalculating(true);
             setCalculationError('');
+
+            setIsModalOpen(true);
+            setIsError(true);
 
             const response = await fetch(
                 `${API_BASE_URL}/api/payroll/calculate`,
@@ -372,7 +380,7 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
 
             setPayrollResult(result);
             setSubmittedAdditionalItems(additionalPayrollItems);
-            setIsPayslipOpen(true);
+            // setIsModalOpen(true);
 
             console.log('Payroll Response:', result);
         } catch (error) {
@@ -893,102 +901,129 @@ function Calculator({ sssSelectedPeriod, phicSelectedPeriod, hdmfSelectedPeriod}
 
             </div>
 
-            {isPayslipOpen && payrollResult && (
-                <div className="payslip-overlay">
+            {isModalOpen && (
+                <div className='modal-overlay'>
+                    {isCalculating ? (
+                        <div className = 'loading-modal'>
+                            <div className="loading-spinner"></div>
 
-                    <div className="payslip-modal">
-
-                        <div className="payslip-header">
-                            <div className="payslip-branding">
-                                <img src={FPLogo} alt='FP-Logo' className='payslip-logo' />
-                                <h2>FrankyPay</h2>
+                            <div className="loading-content">
+                                <h2>Calculating Payroll</h2>
+                                <p>Please wait while FrankyPay processes your payroll information.</p>
+                                <span>This may take a moment...</span>
                             </div>
-
-                            <div className="payslip-details">
-                                <span className="payslip-label">PAYROLL STATEMENT</span>
-                                <h2>Employee Payslip</h2>
-                                <p>Payroll Period: {payrollPeriod}</p>
-                            </div>
-
-                            <button type="button" className="payslip-close" onClick={() => setIsPayslipOpen(false)}  aria-label="Close payslip">&times;</button>
                         </div>
+                    ) : payrollResult ? (
+                        <div className="payslip-overlay">
 
-                        <div className="payslip-body">
+                            <div className="payslip-modal">
 
-                            {/* EARNINGS */}
-                            <section className="payslip-section">
-                                <div className="payslip-section-heading">
-                                    <h3>Earnings</h3>
-                                </div>
-
-                                <div className="payslip-table">
-
-                                    <div className="payslip-table-header">
-                                        <span>Payroll Item</span>
-                                        <span>Amount</span>
+                                <div className="payslip-header">
+                                    <div className="payslip-branding">
+                                        <img src={FPLogo} alt='FP-Logo' className='payslip-logo' />
+                                        <h2>FrankyPay</h2>
                                     </div>
 
-                                    {visibleEarningsRows.map((row, index) => (
-                                    <div className="payslip-row" key={index}>
-                                        <span>{row.label}</span>
-                                        <span>₱{row.amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
-                                    </div>
-                                    ))}
-
-                                </div>
-                            </section>
-
-                            {/* DEDUCTIONS */}
-                            <section className="payslip-section">
-                                <div className="payslip-section-heading">
-                                    <h3>Deductions</h3>
-                                </div>
-
-                                <div className="payslip-table">
-
-                                    <div className="payslip-table-header">
-                                        <span>Payroll Item</span>
-                                        <span>Amount</span>
+                                    <div className="payslip-details">
+                                        <span className="payslip-label">PAYROLL STATEMENT</span>
+                                        <h2>Employee Payslip</h2>
+                                        <p>Payroll Period: {payrollPeriod}</p>
                                     </div>
 
-                                    {visibleDeductionsRpw.map((row, index) => (
-                                        <div className="payslip-row" key={index}>
-                                            <span>{row.label}</span>
-                                            <span>₱{row.amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                                    <button type="button" className="payslip-close" onClick={() => setIsModalOpen(false)}  aria-label="Close payslip">&times;</button>
+                                </div>
+
+                                <div className="payslip-body">
+
+                                    <section className="payslip-section">
+                                        <div className="payslip-section-heading">
+                                            <h3>Earnings</h3>
                                         </div>
-                                    ))}
+
+                                        <div className="payslip-table">
+
+                                            <div className="payslip-table-header">
+                                                <span>Payroll Item</span>
+                                                <span>Amount</span>
+                                            </div>
+
+                                            {visibleEarningsRows.map((row, index) => (
+                                                <div className="payslip-row" key={index}>
+                                                    <span>{row.label}</span>
+                                                    <span>₱{row.amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                                                </div>
+                                            ))}
+
+                                        </div>
+                                    </section>
+
+                                    <section className="payslip-section">
+                                        <div className="payslip-section-heading">
+                                            <h3>Deductions</h3>
+                                        </div>
+
+                                        <div className="payslip-table">
+
+                                            <div className="payslip-table-header">
+                                                <span>Payroll Item</span>
+                                                <span>Amount</span>
+                                            </div>
+
+                                            {visibleDeductionsRpw.map((row, index) => (
+                                                <div className="payslip-row" key={index}>
+                                                    <span>{row.label}</span>
+                                                    <span>₱{row.amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                                                </div>
+                                            ))}
+
+                                        </div>
+                                    </section>
+
+                                    <section className="payslip-summary">
+
+                                        <div className="payslip-summary-row">
+                                            <span>Gross Income</span>
+                                            <span>₱{payrollResult.grossIncome.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                        </div>
+
+                                        <div className="payslip-summary-row">
+                                            <span>Total Deductions</span>
+                                            <span>₱{payrollResult.totalDeductions.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                        </div>
+
+                                        <div className="payslip-net-pay">
+                                            <span>Net Pay</span>
+                                            <strong>₱{payrollResult.netPay.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+                                        </div>
+
+                                    </section>
 
                                 </div>
-                            </section>
 
-                            {/* PAYROLL SUMMARY */}
-                            <section className="payslip-summary">
-
-                                <div className="payslip-summary-row">
-                                    <span>Gross Income</span>
-                                    <span>₱{payrollResult.grossIncome.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                <div className="payslip-footer">
+                                    <button type="button" className="payslip-close-button" onClick={() => setIsModalOpen(false)}>Close Payslip</button>
                                 </div>
 
-                                <div className="payslip-summary-row">
-                                    <span>Total Deductions</span>
-                                    <span>₱{payrollResult.totalDeductions.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                </div>
-
-                                <div className="payslip-net-pay">
-                                    <span>Net Pay</span>
-                                    <strong>₱{payrollResult.netPay.toLocaleString('en-PH',{ minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-                                </div>
-
-                            </section>
-
+                            </div>
                         </div>
+                    ) : isError ? (
+                        <div className="error-modal">
+                            <div className="error-icon">!</div>
 
-                        {/* FOOTER */}
-                        <div className="payslip-footer">
-                            <button type="button" className="payslip-close-button" onClick={() => setIsPayslipOpen(false)}>Close Payslip</button>
+                            <div className="error-content">
+                                <h2>Unable to Calculate Payroll</h2>
+                                <p>
+                                    Something wen wrong while processing your payroll.
+                                    Please check youir connection and try again.</p>
+                            </div>
+
+                            <div className="error-actions">
+                                <button type='button' className="error-close-button" onClick={() => setIsModalOpen(false)}>Close</button>
+                                <button type="button" className="error-retry-button" onClick={handleCalculate}>Try Again</button>
+                            </div>
+                            
                         </div>
-
-                    </div>
+                    ): null}
                 </div>
             )}
 

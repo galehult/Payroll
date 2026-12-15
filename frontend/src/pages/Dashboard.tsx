@@ -2,7 +2,8 @@ import { useState } from 'react';
 import '../styles/dashboard.css';
 
 function Dashboard() {
-    const [selectedRelease, setSelectedRelease] = useState('dec-12-2026');
+    const [selectedRelease, setSelectedRelease] = useState('dec-15-2026');
+    // const [currentActive, setCurrentActive] = useState('dec-15-2026');
 
     return (
         <div className="dashboard">
@@ -16,16 +17,60 @@ function Dashboard() {
 
             <section className="dashboard-welcome">
                 <div className="welcome-content">
-                    <span className="welcome-label">
-                        PAYROLL CALCULATOR SYSTEM
-                    </span>
+                    <span className="welcome-label">PAYROLL CALCULATOR SYSTEM</span>
 
                     <h2>Welcome to FrankyPay!</h2>
 
-                    <p>
-                        Your payroll calculation, simplified. Manage payroll configurations and calculate your salary with ease.
-                    </p>
+                    <p>Your payroll calculation, simplified. Manage payroll configurations and calculate your salary with ease.</p>
                 </div>
+            </section>
+
+            <section className='dashboard-about'>
+                <div className='section-heading'>
+                    <h2>About FrankyPay</h2>
+                    <p>Learn more about the project and what's planned for the future.</p>
+                </div>
+
+                <div className="about-intro">
+                    <div className="about-intro-content">
+                        <h3>A simpler way to calculate payroll.</h3>
+                        <p>FrankyPay is a payroll calculation application designed to simplify payroll computations through an organized and easy-to-use interface.</p>
+                        <p>The project focuses on providing accurate calculations, detailed payslip breakdowns, and a foundation for additional payroll-related modules.</p>
+                    </div>
+                </div>
+
+                <div className="about-modules">
+                    <h3>Project Modules</h3>
+
+                    <div className="about-module-grid">
+                        <div className="about-module-card active">
+                            <div className="module-card-header">
+                                <span className="module-number">01</span>
+                                <span className="module-status">Available</span>
+                            </div>
+                            <h4>Payroll Calculator</h4>
+                            <p>Calculate employee earnings, deductions, and net pay with a detailed payslip breakdown.</p>
+                            </div>
+
+                            <div className="about-module-card planned">
+                                <div className="module-card-header">
+                                    <span className="module-number">02</span>
+                                    <span className="module-status">Planned</span>
+                                </div>
+                                <h4>13th Month Pay</h4>
+                                <p>A dedicated module for calculating 13th month pay based on employee earnings and applicable payroll rules.</p>
+                            </div>
+
+                            <div className="about-module-card planned">
+                                <div className="module-card-header">
+                                    <span className="module-number">03</span>
+                                    <span className="module-status">Planned</span>
+                                </div>
+                                <h4>Final Pay</h4>
+                                <p>A dedicated module for computing final pay and its corresponding earnings and deductions.</p>
+                            </div>
+                        </div>
+                    </div>
             </section>
 
             <section className="dashboard-guide">
@@ -81,19 +126,18 @@ function Dashboard() {
 
                         <div className="release-date-list">
                             
-                            {/* <button type="button" className="release-date active" onClick={() => setSelectedRelease('dec-15-2026')}>
+                            <button type="button" className={`release-date ${selectedRelease === 'dec-15-2026' ? 'active' : ''}`} onClick={() => {setSelectedRelease('dec-15-2026')}}>
                                 <span>Dec 15, 2026</span>
                                 <span className='release-latest'>LATEST</span>
-                            </button> */}
-                            <button type="button" className="release-date active"  onClick={() => setSelectedRelease('dec-12-2026')}>
+                            </button>
+                            <button type="button" className={`release-date ${selectedRelease === 'dec-12-2026' ? 'active' : ''}`}  onClick={() => {setSelectedRelease('dec-12-2026')}}>
                                 <span>Dec 12, 2026</span>
-                                <span className="release-latest">LATEST</span>
                             </button>
                         </div>
                     </div>
 
                     <div className="changelog-content">
-                        {/* {selectedRelease === 'dec-15-2026' && (
+                        {selectedRelease === 'dec-15-2026' && (
                             <div className='release-details'>
 
                                 <div className='release-heading'>
@@ -105,16 +149,17 @@ function Dashboard() {
                                 </div>
                                 <div className='release-category'>
                                     <h4>Description</h4>
-                                    <p>Fixed an issue regarding to contribution periods not properly implemented.</p>
+                                    <p>Added a new section in Dashboard and added loading and error modal on Payroll Calculator.</p>
                                 </div>
                                 <div className="release-category">
-                                    <h4>Bug Fixes</h4>
+                                    <h4>New Features</h4>
                                     <ul>
-                                        <li>Corrected an issue with contribution periods.</li>
+                                        <li>Added a brief explanation about FrankyPay in Dashboard.</li>
+                                        <li>Added a loading and error modal for better user feedback during processing.</li>
                                     </ul>
                                 </div>
                             </div>
-                        )} */}
+                        )}
 
                         {selectedRelease === 'dec-12-2026' && (
                             <div className="release-details">
